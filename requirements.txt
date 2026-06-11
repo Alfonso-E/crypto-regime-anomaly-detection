@@ -1,0 +1,19 @@
+# Core data stack
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.18
+
+# Modeling
+scikit-learn>=1.3
+
+# Calendar / holiday utilities
+holidays>=0.45
+
+# Notebook environment
+jupyter>=1.0
+ipython>=8.0

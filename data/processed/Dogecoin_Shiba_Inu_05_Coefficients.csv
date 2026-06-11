@@ -1,0 +1,11 @@
+,Regime 0 Drivers,Regime 1 Drivers,Regime 2 Drivers,Regime 3 Drivers
+7D_Rolling_Volatility,-1.4255,-0.5138,1.5504,0.3889
+Close_Open_Return,-0.6802,0.4104,-0.4324,0.7022
+Volume_Change,-0.8351,0.6694,-1.0941,1.2598
+High_Low_Time,-0.0378,0.0897,-0.2276,0.1756
+Open_Low_Time,0.1285,-0.4621,0.3569,-0.0232
+High_Close_Time,-0.3436,-0.2238,0.6966,-0.1292
+Weekend_Flag,0.1073,-0.0335,0.2065,-0.2803
+Payday_Flag,0.1617,0.2113,-0.3403,-0.0326
+Holiday_Flag,-0.0377,-0.2371,0.2797,-0.0048
+High_Low_Range,-1.1865,0.0021,-0.1178,1.3022
