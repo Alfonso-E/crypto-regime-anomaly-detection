@@ -21,7 +21,7 @@ The pipeline follows the **CRISP-DM** lifecycle over 1,492 daily observations pe
 ## Headline Findings
 
 - **59–84 validated anomalies** per asset using Robust Z-score detection
-- **12 distinct market regimes** recovered via asset-specific hierarchical clustering (Ward linkage, validated by silhouette / Calinski-Harabasz / Davies-Bouldin)
+- **12 distinct market regimes** (four per asset group) from clustering all trading days: K-Means, Ward hierarchical, and GMM were compared on Silhouette, Calinski-Harabasz, and Davies-Bouldin, selecting **K-Means for BTC and ETH** and **Ward for DOGE + SHIB**
 - **Statistically significant inverse Weekend Effect** for BTC (*p* = 0.0001) and ETH (*p* = 0.0069) — institutional anomalies cluster on weekdays
 - **Payday** and **Holiday** flags showed **no** significant impact (preregistered hypothesis falsified)
 - **36.4%** of anomalies aligned with documented macroeconomic or crypto-specific calendar events
@@ -56,13 +56,13 @@ crypto-regime-anomaly-detection/
 | # | Notebook | CRISP-DM Phase | Purpose |
 |---|----------|----------------|---------|
 | 01 | Data Pipeline & Cleaning | Data Preparation | Consolidate five years of per-asset CoinMarketCap CSVs into unified panels |
-| 02 | OHLC Visualization | Data Understanding | four-panel price time series |
-| 03 | Asset Analysis (DOGE / SHIB) | Data Understanding | Retail-tier asset characterization |
-| 04 | Modeling & Clustering | Modeling | Robust Z-score anomaly detection + Ward hierarchical clustering; PCA validation |
+| 02 | OHLC Visualization | Data Understanding | Feature engineering, Robust Z-score anomaly flags (\|Z\| > 3 and p < 0.05), four-panel price time series |
+| 03 | Asset Analysis (DOGE / SHIB) | Data Understanding | Retail-tier asset characterization; chi-squared / Fisher exact tests of Weekend, Payday, and Holiday flags against anomaly occurrence, per asset |
+| 04 | Modeling & Clustering | Modeling | RobustScaler + PCA (Kaiser criterion, 8 features to 3 components); K-Means vs Ward vs GMM compared at K=2 to 6; final K=4 regimes and anomaly-filtered driver matrix |
 | 04b | Supplementary EDA | Data Understanding | Panel-requested additions: descriptive stats, correlation matrix, return distributions |
 | 05 | Diagnostic Classification | Modeling | Post-hoc logistic regression to explain unsupervised regime labels |
 | 06 | Post-Modeling EDA | Evaluation | Anomaly direction, magnitude, contagion, and temporal clustering |
-| 07 | Calendar Mapping | Evaluation | Map anomalies to FOMC / CPI / crypto events; chi-squared tests on Weekend, Payday, Holiday flags |
+| 07 | Calendar Mapping | Evaluation | Map anomalies to FOMC / CPI / crypto events within a ±3 day window; permutation test of the match rate |
 | 09 | Investor Insights | Deployment | Regime vocabulary and tail-risk context for retail investors |
 
 ## Reproducibility
